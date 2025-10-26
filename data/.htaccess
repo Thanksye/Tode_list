@@ -1,0 +1,21 @@
+# Bloquer l'accès direct au dossier data/
+# Empêche l'exécution de scripts PHP malveillants
+
+# Interdire l'accès à tous les fichiers de ce dossier
+Order Deny,Allow
+Deny from all
+
+# Alternative moderne (Apache 2.4+)
+# Si la version ci-dessus ne fonctionne pas, décommenter celle-ci :
+# <RequireAll>
+#     Require all denied
+# </RequireAll>
+
+# Désactiver l'exécution de PHP
+<FilesMatch "\.(php|php3|php4|php5|phtml)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Empêcher l'affichage du contenu du dossier
+Options -Indexes

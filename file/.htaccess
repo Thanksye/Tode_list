@@ -1,0 +1,21 @@
+# Permettre l'accès aux fichiers uploadés (PDF, images)
+
+# Mais interdire l'exécution de scripts PHP
+
+# Bloquer l'exécution de PHP
+
+<FilesMatch "\.(php|php3|php4|php5|phtml)$">
+Order Deny,Allow
+Deny from all
+</FilesMatch>
+
+# Autoriser uniquement les PDF et images
+
+<FilesMatch "\.(pdf|jpg|jpeg|png|gif|webp)$">
+Order Allow,Deny
+Allow from all
+</FilesMatch>
+
+# Empêcher l'affichage du contenu du dossier
+
+Options -Indexes
